@@ -1,16 +1,21 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Eye, Info, IndianRupee } from 'lucide-react';
+import { ArrowRight, Eye, Info, IndianRupee, Images } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { useGalleryImages } from '@/hooks/useSupabase';
 import type { GalleryImage } from '@/types';
 import { PamphletDetailModal } from '@/components/booking/PamphletDetailModal';
-import { findPamphletByImageUrl, type DecorationPamphlet } from '@/data/decorCatalog';
+import {
+  findPamphletByImageUrl,
+  getAllCategorySummaries,
+  type DecorationPamphlet,
+} from '@/data/decorCatalog';
+import { formatCurrency } from '@/utils/format';
 
 const categories = [
-  { id: 'all', label: 'All Events' },
+  { id: 'all', label: 'All Categories' },
   { id: 'mandap', label: 'Mandap' },
   { id: 'wedding', label: 'Wedding' },
   { id: 'haldi', label: 'Haldi' },
@@ -26,9 +31,8 @@ export function GalleryPreview() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [activePamphlet, setActivePamphlet] = useState<DecorationPamphlet | null>(null);
 
+  const categorySummaries = getAllCategorySummaries();
   const { images } = useGalleryImages(selectedCategory);
-  // Show ALL images when a specific single category is opened; preview 8 when showing 'all'
-  const displayedImages = selectedCategory === 'all' ? images.slice(0, 8) : images;
 
   const handleOpenPamphlet = (img: GalleryImage) => {
     const matched = findPamphletByImageUrl(img.image_url);
@@ -81,47 +85,84 @@ export function GalleryPreview() {
           })}
         </div>
 
-        {/* Grid Layout */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {displayedImages.map((img) => {
-            const pamphlet = findPamphletByImageUrl(img.image_url);
-            return (
+        {/* Grid Layout: Show every category on All Categories; show all photos when a single category is selected */}
+        {selectedCategory === 'all' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {categorySummaries.map((cat) => (
               <div
-                key={img.id}
-                onClick={() => handleOpenPamphlet(img)}
-                className="group relative rounded-2xl overflow-hidden aspect-square cursor-pointer bg-[#FAF8F3] border border-warm-gray-light/20 shadow-sm hover:shadow-lg transition-all duration-300"
+                key={cat.categoryId}
+                onClick={() => setSelectedCategory(cat.galleryKey)}
+                className="group relative rounded-2xl overflow-hidden aspect-[16/10] cursor-pointer bg-[#FAF8F3] border border-[#C5A46D]/25 shadow-sm hover:shadow-lg transition-all duration-300"
               >
                 <img
-                  src={img.image_url}
-                  alt={img.title}
+                  src={cat.coverImage}
+                  alt={cat.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-
-                {pamphlet && (
-                  <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#6B1D2F]/90 text-white text-[11px] font-bold shadow flex items-center gap-0.5 z-[2]">
-                    <IndianRupee className="w-2.5 h-2.5 text-[#F6BD38]" />
-                    {pamphlet.basePrice.toLocaleString('en-IN')}
-                  </span>
-                )}
-
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-[#292725]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#C5A46D] mb-1">
-                    {pamphlet?.categoryTitle || img.category}
-                  </span>
-                  <h4 className="font-heading text-sm sm:text-base font-semibold leading-snug">
-                    {img.title}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-4 text-white">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F6BD38]">
+                      <Images className="w-3.5 h-3.5" />
+                      {cat.count} Photos
+                    </span>
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#6B1D2F]">
+                      From {formatCurrency(cat.startingPrice)}
+                    </span>
+                  </div>
+                  <h4 className="font-heading text-base sm:text-lg font-bold leading-snug">
+                    {cat.title}
                   </h4>
-                  <div className="flex items-center gap-1 text-xs text-white/90 mt-2">
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>View Description, Cost &amp; Customise</span>
+                  <div className="flex items-center gap-1 text-xs text-white/85 mt-1">
+                    <span>Open Category Photos</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
               </div>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {images.map((img) => {
+              const pamphlet = findPamphletByImageUrl(img.image_url);
+              return (
+                <div
+                  key={img.id}
+                  onClick={() => handleOpenPamphlet(img)}
+                  className="group relative rounded-2xl overflow-hidden aspect-square cursor-pointer bg-[#FAF8F3] border border-warm-gray-light/20 shadow-sm hover:shadow-lg transition-all duration-300"
+                >
+                  <img
+                    src={img.image_url}
+                    alt={img.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+
+                  {pamphlet && (
+                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#6B1D2F]/90 text-white text-[11px] font-bold shadow flex items-center gap-0.5 z-[2]">
+                      <IndianRupee className="w-2.5 h-2.5 text-[#F6BD38]" />
+                      {pamphlet.basePrice.toLocaleString('en-IN')}
+                    </span>
+                  )}
+
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-[#292725]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#C5A46D] mb-1">
+                      {pamphlet?.categoryTitle || img.category}
+                    </span>
+                    <h4 className="font-heading text-sm sm:text-base font-semibold leading-snug">
+                      {img.title}
+                    </h4>
+                    <div className="flex items-center gap-1 text-xs text-white/90 mt-2">
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>View Description, Cost &amp; Customise</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         {/* Note on demonstration imagery */}
         <div className="mt-8 p-3.5 rounded-xl bg-[#FAF8F3] border border-warm-gray-light/20 flex items-center justify-center gap-2 text-xs text-[#77716B] text-center max-w-2xl mx-auto">

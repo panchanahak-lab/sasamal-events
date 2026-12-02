@@ -1296,3 +1296,42 @@ export function getCategoryImages(categoryId: ServiceCategoryId): string[] {
 export function findPamphletByImageUrl(imageUrl: string): DecorationPamphlet | undefined {
   return DECORATION_PAMPHLETS.find((item) => item.image === imageUrl);
 }
+
+export interface CategorySummaryCard {
+  categoryId: ServiceCategoryId;
+  galleryKey: string;
+  title: string;
+  tagline: string;
+  coverImage: string;
+  count: number;
+  startingPrice: number;
+}
+
+const SERVICE_TO_GALLERY_KEY: Record<ServiceCategoryId, string> = {
+  'ring-ceremony': 'engagement',
+  'haldi-ceremony': 'haldi',
+  'mandap-decoration': 'mandap',
+  'wedding-decoration': 'wedding',
+  'birthday-celebration': 'birthday',
+  'success-party': 'success',
+  'gender-reveal': 'gender-reveal',
+  'family-functions': 'family',
+  'private-functions': 'private',
+};
+
+export function getAllCategorySummaries(): CategorySummaryCard[] {
+  return (Object.keys(CATEGORY_METADATA) as ServiceCategoryId[]).map((catId) => {
+    const meta = CATEGORY_METADATA[catId];
+    const items = getCategoryPamphlets(catId);
+    const minPrice = items.length > 0 ? Math.min(...items.map((i) => i.basePrice)) : 0;
+    return {
+      categoryId: catId,
+      galleryKey: SERVICE_TO_GALLERY_KEY[catId],
+      title: meta.title,
+      tagline: meta.tagline,
+      coverImage: items[0]?.image || '',
+      count: items.length,
+      startingPrice: minPrice,
+    };
+  });
+}

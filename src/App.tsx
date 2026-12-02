@@ -6,6 +6,7 @@ import { AdminLayout } from '@/components/layout/AdminLayout';
 // Lazy-loaded Customer Facing Pages
 const HomePage = lazy(() => import('@/pages/HomePage').then(m => ({ default: m.HomePage })));
 const ServicesPage = lazy(() => import('@/pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
+const CategoriesPage = lazy(() => import('@/pages/CategoriesPage').then(m => ({ default: m.CategoriesPage })));
 const CategoryDetailPage = lazy(() => import('@/pages/CategoryDetailPage').then(m => ({ default: m.CategoryDetailPage })));
 const PackagesPage = lazy(() => import('@/pages/PackagesPage').then(m => ({ default: m.PackagesPage })));
 const GalleryPage = lazy(() => import('@/pages/GalleryPage').then(m => ({ default: m.GalleryPage })));
@@ -78,6 +79,7 @@ export function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="services" element={<ServicesPage />} />
+            <Route path="categories" element={<CategoriesPage />} />
             <Route path="category/:categoryId" element={<CategoryDetailPage />} />
             <Route path="packages" element={<PackagesPage />} />
             <Route path="gallery" element={<GalleryPage />} />

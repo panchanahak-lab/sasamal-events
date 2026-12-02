@@ -36,10 +36,10 @@ export function CategoryDetailPage() {
             <p className="text-sm text-[#77716B] mb-6">
               Please choose a celebration category from our homepage or services showcase.
             </p>
-            <Link to="/#services">
+            <Link to="/categories">
               <Button variant="primary" size="md">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Celebrations
+                All Categories
               </Button>
             </Link>
           </div>
@@ -54,11 +54,11 @@ export function CategoryDetailPage() {
         {/* Top Back Navigation (Single Category Focus — only this category's images below) */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Link
-            to="/#services"
+            to="/categories"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#6B1D2F] hover:text-[#521321] bg-white px-4 py-2 rounded-full border border-[#C5A46D]/30 shadow-xs transition-all hover:shadow"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to All Celebrations</span>
+            <span>All Categories</span>
           </Link>
 
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#6B1D2F] text-white text-xs font-bold shadow-xs">

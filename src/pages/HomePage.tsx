@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { HeroSection } from '@/components/home/HeroSection';
 import { ServicesSection } from '@/components/home/ServicesSection';
 import { CelebrationStyleSection } from '@/components/home/CelebrationStyleSection';
@@ -7,6 +8,15 @@ import { FeaturesSection } from '@/components/home/FeaturesSection';
 import { CustomiseSection } from '@/components/home/CustomiseSection';
 
 export function HomePage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(hash.replace('#', ''));
+    if (target) {
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+  }, [hash]);
   return (
     <div className="flex flex-col w-full bg-[#FAF8F3] overflow-x-hidden">
       {/* 1. Hero Section */}

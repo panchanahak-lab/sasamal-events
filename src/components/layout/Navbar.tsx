@@ -18,12 +18,15 @@ function LotusNavbarIcon({ className = 'w-7 h-7' }: { className?: string }) {
 }
 
 const serviceDropdownItems = [
-  { name: 'Ring Ceremony', path: '/services#engagement-ring-ceremony', desc: 'Bespoke floral arches & couple seating' },
-  { name: 'Haldi Ceremony', path: '/services#haldi-mehendi-decorations', desc: 'Bright marigold, drapes & traditional urlis' },
-  { name: 'Mandap Decoration', path: '/services#wedding-mandap-decorations', desc: 'Sacred square & dome floral mandaps' },
-  { name: 'Birthday Celebration', path: '/services#birthday-celebrations', desc: 'Balloon arches & customized backdrops' },
-  { name: 'Family Functions', path: '/services#family-functions', desc: 'Baby showers, anniversaries & naming ceremonies' },
-  { name: 'Private Functions', path: '/services#special-events', desc: 'Romantic proposals & intimate celebrations' },
+  { name: 'Ring Ceremony', path: '/category/ring-ceremony', desc: 'Bespoke floral arches & couple seating' },
+  { name: 'Haldi Ceremony', path: '/category/haldi-ceremony', desc: 'Bright marigold, drapes & traditional urlis' },
+  { name: 'Mandap Decoration', path: '/category/mandap-decoration', desc: 'Sacred square & dome floral mandaps' },
+  { name: 'Wedding Decoration', path: '/category/wedding-decoration', desc: 'Luxury wedding stages & entrance portals' },
+  { name: 'Birthday Celebration', path: '/category/birthday-celebration', desc: 'Balloon arches & customized backdrops' },
+  { name: 'Success Party', path: '/category/success-party', desc: 'Milestone dinners & celebratory stages' },
+  { name: 'Gender Reveal', path: '/category/gender-reveal', desc: 'Boy or Girl arches, marquees & props' },
+  { name: 'Family Functions', path: '/category/family-functions', desc: 'Baby showers, anniversaries & naming ceremonies' },
+  { name: 'Private Functions', path: '/category/private-functions', desc: 'Romantic proposals & intimate celebrations' },
 ];
 
 export function Navbar() {
@@ -110,7 +113,9 @@ export function Navbar() {
                 type="button"
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium transition-colors ${
-                  location.pathname.startsWith('/services')
+                  location.pathname.startsWith('/services') ||
+                  location.pathname.startsWith('/categories') ||
+                  location.pathname.startsWith('/category')
                     ? 'text-[#6B1D2F] font-bold'
                     : 'text-[#292725]/85 hover:text-[#6B1D2F]'
                 }`}
@@ -154,13 +159,20 @@ export function Navbar() {
                       <div className="text-[11px] text-[#77716B] line-clamp-1">{item.desc}</div>
                     </Link>
                   ))}
-                  <div className="mt-1 pt-1.5 border-t border-gray-100 text-center">
+                  <div className="mt-1 pt-1.5 border-t border-gray-100 flex items-center justify-around">
                     <Link
-                      to="/services"
+                      to="/categories"
                       className="inline-block py-1 text-xs font-semibold text-[#6B1D2F] hover:text-[#C5A46D] transition-colors"
                       onClick={() => setIsServicesOpen(false)}
                     >
-                      View All Services &rarr;
+                      All Categories &rarr;
+                    </Link>
+                    <Link
+                      to="/services"
+                      className="inline-block py-1 text-xs font-semibold text-[#77716B] hover:text-[#6B1D2F] transition-colors"
+                      onClick={() => setIsServicesOpen(false)}
+                    >
+                      Services Overview
                     </Link>
                   </div>
                 </div>
@@ -260,8 +272,15 @@ export function Navbar() {
           </Link>
           <div className="space-y-2 pl-2 border-l-2 border-[#C5A46D]/30">
             <span className="text-xs font-bold uppercase tracking-wider text-[#C5A46D] block">
-              Our Services
+              Our Categories
             </span>
+            <Link
+              to="/categories"
+              className="block text-sm font-semibold text-[#6B1D2F]"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              All Categories &rarr;
+            </Link>
             {serviceDropdownItems.map((item) => (
               <Link
                 key={item.name}
