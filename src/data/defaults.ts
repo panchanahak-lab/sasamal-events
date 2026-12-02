@@ -1,4 +1,5 @@
 import type { Package, PackageInclusion, Addon, Service, GalleryImage, BusinessSettings } from '@/types';
+import { DECORATION_PAMPHLETS, type ServiceCategoryId } from './decorCatalog';
 
 export const defaultBusinessSettings: BusinessSettings = {
   id: 'default',
@@ -563,35 +564,26 @@ export const defaultServices: Service[] = [
   },
 ];
 
-export const defaultGalleryImages: GalleryImage[] = [
-  { id: 'gal-1', title: 'Fairytale 1st Birthday Stage', description: 'Lavender and pastel fairytale wonderland 1st birthday stage with character cutouts and arches', image_url: '/images/birthday-fairytale-stage.jpg', category: 'birthday', is_published: true, sort_order: 1, created_at: '', updated_at: '' },
-  { id: 'gal-2', title: 'Purple Balloon Ring & Neon Arch', description: 'Purple and gold balloon circular ring arch with warm fairy lights and neon backdrop', image_url: '/images/birthday-purple-ring-arch.jpg', category: 'birthday', is_published: true, sort_order: 2, created_at: '', updated_at: '' },
-  { id: 'gal-3', title: 'Engagement Stage', description: 'Elegant engagement ceremony stage decoration', image_url: '/images/ring-ceremony.jpg', category: 'engagement', is_published: true, sort_order: 3, created_at: '', updated_at: '' },
-  { id: 'gal-4', title: 'Luxury Gold Wedding Stage', description: 'Royal circular gold arch with monogram monogram, floral pillars & ambient fairy lights', image_url: '/images/wedding-stage-luxury-gold.jpg', category: 'wedding', is_published: true, sort_order: 4, created_at: '', updated_at: '' },
-  { id: 'gal-5', title: 'Grand Illuminated Entrance Portal', description: 'Majestic wedding entrance with gold jali screens, magenta drapes and hanging woven lanterns', image_url: '/images/wedding-grand-entrance-portal.jpg', category: 'wedding', is_published: true, sort_order: 5, created_at: '', updated_at: '' },
-  { id: 'gal-6', title: 'Outdoor Lawn Walkway & Chandelier Arch', description: 'Regal night lawn wedding walkway with crystal chandeliers, drapes and Persian carpets', image_url: '/images/wedding-lawn-entrance-walkway.jpg', category: 'wedding', is_published: true, sort_order: 6, created_at: '', updated_at: '' },
-  { id: 'gal-7', title: 'Geometric Wedding & Reception Stage', description: 'Modern gold diamond geometric backdrop with pastel blooms and velvet chaise', image_url: '/images/wedding-stage-geometric-arch.jpg', category: 'reception', is_published: true, sort_order: 7, created_at: '', updated_at: '' },
-  { id: 'gal-8', title: 'Henna Night Ceremony Decor', description: 'Emerald green criss-cross drapes with neon sign and floral pillars', image_url: '/images/wedding-henna-night-stage.jpg', category: 'wedding', is_published: true, sort_order: 8, created_at: '', updated_at: '' },
-  { id: 'gal-9', title: 'Floral Ring Reception Stage', description: 'Pink floral circular ring backdrop with warm candlelight candelabras', image_url: '/images/wedding-floral-ring-stage.jpg', category: 'reception', is_published: true, sort_order: 9, created_at: '', updated_at: '' },
-  { id: 'gal-10', title: 'Golden Lotus Haldi Stage', description: 'Traditional South Indian banana leaf backdrop with illuminated golden lotus & brass oil lamps', image_url: '/images/haldi-banana-leaf-golden-lotus.jpg', category: 'haldi', is_published: true, sort_order: 10, created_at: '', updated_at: '' },
-  { id: 'gal-11', title: 'Rajasthani Umbrella Canopy Haldi', description: 'Vibrant canopy tent with hanging colorful Rajasthani umbrellas, floral medallion & seating tub', image_url: '/images/haldi-rajasthani-umbrella-canopy.jpg', category: 'haldi', is_published: true, sort_order: 11, created_at: '', updated_at: '' },
-  { id: 'gal-12', title: 'Chevron Marigold Haldi Setup', description: 'Modern chevron marigold triangular panels with gold lotus tub & flower petal baskets', image_url: '/images/haldi-chevron-marigold-lotus.jpg', category: 'haldi', is_published: true, sort_order: 12, created_at: '', updated_at: '' },
-  { id: 'gal-13', title: 'Marigold Arch & Throne Haldi', description: 'Grand yellow marigold circular arch with royal golden throne chair & petal urlis', image_url: '/images/haldi-marigold-arch-throne.jpg', category: 'haldi', is_published: true, sort_order: 13, created_at: '', updated_at: '' },
-  { id: 'gal-14', title: 'Haldi Milestone Photo Corner', description: 'Playful milestone signboards with marigold triangles, spilled pots & lotus tub', image_url: '/images/haldi-milestone-props-corner.jpg', category: 'haldi', is_published: true, sort_order: 14, created_at: '', updated_at: '' },
-  { id: 'gal-15', title: 'Royal Wedding Mandap Sanctuary', description: 'Traditional mandap canopy with fresh marigold and rose floral domes', image_url: '/images/hero-mandap.jpg', category: 'mandap', is_published: true, sort_order: 15, created_at: '', updated_at: '' },
-  { id: 'gal-16', title: 'Destination Mandap by the Lake', description: 'Waterfront palace wedding mandap with regal floral pillars and sacred havan setup', image_url: '/images/hero-destination-wedding.jpg', category: 'mandap', is_published: true, sort_order: 16, created_at: '', updated_at: '' },
-  { id: 'gal-17', title: 'Luxury Milestone Success Party', description: 'Upscale banquet achievement celebration setup with golden balloon garlands and ambient lights', image_url: '/images/success-party-1.jpg', category: 'success', is_published: true, sort_order: 17, created_at: '', updated_at: '' },
-  { id: 'gal-18', title: 'Corporate Gala & Awards Stage', description: 'Black and gold glamour celebration with crystal chandeliers and sparkling confetti', image_url: '/images/success-party-2.jpg', category: 'success', is_published: true, sort_order: 18, created_at: '', updated_at: '' },
-  { id: 'gal-19', title: 'Illuminated Boy or Girl Marquee Stage', description: 'Split blue and pink chiffon drapes with glowing marquee question mark and Boy/Girl lights', image_url: '/images/gender-reveal-marquee-question.jpg', category: 'gender-reveal', is_published: true, sort_order: 19, created_at: '', updated_at: '' },
-  { id: 'gal-20', title: 'Garden Neon & Teddy Gender Reveal', description: 'Golden hoop arch with blue & pink balloons, glowing neon footprint signs, teddy bears and lanterns', image_url: '/images/gender-reveal-boy-girl-neon-garden.jpg', category: 'gender-reveal', is_published: true, sort_order: 20, created_at: '', updated_at: '' },
-  { id: 'gal-26', title: 'Sheer Curtain & Cake Table Reveal', description: 'Outdoor white sheer curtain hoop with pastel balloons, paper fans and reveal cake centerpiece', image_url: '/images/gender-reveal-cake-table-arch.jpg', category: 'gender-reveal', is_published: true, sort_order: 26, created_at: '', updated_at: '' },
-  { id: 'gal-27', title: 'Plush Teddy & BABY Blocks Arch', description: 'Pink and blue draped arch with Boy or Girl footprint disc, plush bears and lit BABY blocks', image_url: '/images/gender-reveal-teddy-baby-blocks.jpg', category: 'gender-reveal', is_published: true, sort_order: 27, created_at: '', updated_at: '' },
-  { id: 'gal-28', title: 'Garden Hoop & Black Reveal Balloon', description: 'Blue and pink balloon hoop with glowing Gender Reveal neon, teddy bear and illuminated BABY boxes', image_url: '/images/gender-reveal-neon-balloon-hoop.jpg', category: 'gender-reveal', is_published: true, sort_order: 28, created_at: '', updated_at: '' },
-  { id: 'gal-29', title: 'Hot Air Balloon Cloud Gender Reveal', description: 'Pink and blue hot air balloon centerpiece surrounded by illuminated cloud props and Boy or Girl boards', image_url: '/images/gender-reveal-hot-air-balloon.jpg', category: 'gender-reveal', is_published: true, sort_order: 29, created_at: '', updated_at: '' },
-  { id: 'gal-30', title: 'Elephant Cutouts & Wooden Hoop Reveal', description: 'Rustic Boy or Girl wooden disc flanked by blue and pink balloon arches, cute elephants and lanterns', image_url: '/images/gender-reveal-elephant-wood-arch.jpg', category: 'gender-reveal', is_published: true, sort_order: 30, created_at: '', updated_at: '' },
-  { id: 'gal-21', title: 'Illuminated Crescent Moon Floral Arch', description: 'Romantic outdoor garden crescent moon arch with pink blooms and glass pillar candles', image_url: '/images/private-crescent-moon-floral.jpg', category: 'private', is_published: true, sort_order: 21, created_at: '', updated_at: '' },
-  { id: 'gal-22', title: 'Better Together Neon Balloon Ring', description: 'Garden circular balloon ring in red, white and chrome with fairy lights and neon sign', image_url: '/images/private-better-together-arch.jpg', category: 'private', is_published: true, sort_order: 22, created_at: '', updated_at: '' },
-  { id: 'gal-23', title: 'Intimate Anniversary Floral Lounge', description: 'Cozy indoor anniversary floral ring arch with neon sign, rose petals and memory easel', image_url: '/images/private-anniversary-floral-ring.jpg', category: 'private', is_published: true, sort_order: 23, created_at: '', updated_at: '' },
-  { id: 'gal-24', title: 'Sunset Terrace Heart Balloon Arch', description: 'Dual-tone ivory and crimson heart-shaped balloon installation with lanterns at twilight', image_url: '/images/private-heart-balloon-terrace.jpg', category: 'private', is_published: true, sort_order: 24, created_at: '', updated_at: '' },
-  { id: 'gal-25', title: 'Red Carpet Canopy & Marquee Setup', description: 'Private red-carpeted fairy-light canopy with giant red heart balloon backdrop and marquee letters', image_url: '/images/private-red-carpet-marquee.jpg', category: 'private', is_published: true, sort_order: 25, created_at: '', updated_at: '' },
-];
+const CATALOG_TO_GALLERY_CATEGORY: Record<ServiceCategoryId, string> = {
+  'ring-ceremony': 'engagement',
+  'haldi-ceremony': 'haldi',
+  'mandap-decoration': 'mandap',
+  'wedding-decoration': 'wedding',
+  'birthday-celebration': 'birthday',
+  'success-party': 'success',
+  'gender-reveal': 'gender-reveal',
+  'family-functions': 'family',
+  'private-functions': 'private',
+};
+
+export const defaultGalleryImages: GalleryImage[] = DECORATION_PAMPHLETS.map((pamphlet, idx) => ({
+  id: pamphlet.id,
+  title: pamphlet.title,
+  description: pamphlet.fullDescription,
+  image_url: pamphlet.image,
+  category: CATALOG_TO_GALLERY_CATEGORY[pamphlet.categoryId] || pamphlet.categoryId,
+  is_published: true,
+  sort_order: idx + 1,
+  created_at: '',
+  updated_at: '',
+}));

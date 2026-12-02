@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom';
 const weddingSuite = [
   {
     id: 'engagement-ring-ceremony',
+    categoryId: 'ring-ceremony',
     name: 'Ring Ceremony & Engagement',
     tagline: 'An Intimate Setting for Your Lifelong Promise',
     categoryType: 'Curated Stage Design',
@@ -25,6 +26,7 @@ const weddingSuite = [
   },
   {
     id: 'haldi-mehendi-decorations',
+    categoryId: 'haldi-ceremony',
     name: 'Haldi & Mehendi Decoration',
     tagline: 'Vibrant Traditions, Bright Marigolds & Sunny Celebrations',
     categoryType: 'Thematic Ceremony Decor',
@@ -41,6 +43,7 @@ const weddingSuite = [
   },
   {
     id: 'wedding-mandap-decorations',
+    categoryId: 'mandap-decoration',
     name: 'Wedding Mandap Decoration',
     tagline: 'Sacred Mandaps & Timeless Indian Traditions',
     categoryType: 'Full Event Management',
@@ -57,6 +60,7 @@ const weddingSuite = [
   },
   {
     id: 'reception-decorations',
+    categoryId: 'wedding-decoration',
     name: 'Reception Stage & Seating',
     tagline: 'Sophistication, Elegance & Modern Stage Craft',
     categoryType: 'Full Event Management',
@@ -76,6 +80,7 @@ const weddingSuite = [
 const otherCategories = [
   {
     id: 'birthday-celebrations',
+    categoryId: 'birthday-celebration',
     name: 'Birthday Celebrations',
     tagline: 'From First Birthdays to Milestone Jubilees',
     categoryType: 'Direct Sasamal Service',
@@ -93,6 +98,7 @@ const otherCategories = [
   },
   {
     id: 'family-functions',
+    categoryId: 'family-functions',
     name: 'Family Functions & Ceremonies',
     tagline: 'Warmth and Tradition for Every Precious Milestone',
     categoryType: 'Direct & Curated Solutions',
@@ -110,6 +116,7 @@ const otherCategories = [
   },
   {
     id: 'special-events',
+    categoryId: 'private-functions',
     name: 'Private Functions & Proposals',
     tagline: 'Romantic Proposals, Intimate Gatherings & Couple Anniversaries',
     categoryType: 'Curated Intimate Celebrations',
@@ -127,6 +134,7 @@ const otherCategories = [
   },
   {
     id: 'success-party',
+    categoryId: 'success-party',
     name: 'Success Party & Milestone Celebrations',
     tagline: 'Milestone Victories, Corporate Achievements & Grand Soirées',
     categoryType: 'Direct & Curated Solutions',
@@ -144,6 +152,7 @@ const otherCategories = [
   },
   {
     id: 'gender-reveal',
+    categoryId: 'gender-reveal',
     name: 'Gender Reveal Celebrations',
     tagline: 'Whimsical "Boy or Girl?" Surprises & Welcoming New Life',
     categoryType: 'Direct & Curated Solutions',
@@ -274,10 +283,17 @@ export function ServicesPage() {
                           </span>
                         </div>
 
-                        <Button variant="primary" size="md" onClick={() => setQuoteModalOpen(true)}>
-                          Enquire for this Ritual
-                          <ArrowRight className="w-4 h-4 ml-1" />
-                        </Button>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <Link to={`/category/${svc.categoryId}`}>
+                            <Button variant="gold" size="md">
+                              View All Designs &amp; Cost
+                              <ArrowRight className="w-4 h-4 ml-1" />
+                            </Button>
+                          </Link>
+                          <Button variant="primary" size="md" onClick={() => setQuoteModalOpen(true)}>
+                            Enquire Now
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -357,19 +373,25 @@ export function ServicesPage() {
                           </span>
                         </div>
 
-                        {svc.isDirect ? (
-                          <Link to="/packages">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <Link to={`/category/${svc.categoryId}`}>
                             <Button variant="gold" size="md">
-                              View Birthday Packages
+                              View All Designs &amp; Cost
                               <ArrowRight className="w-4 h-4 ml-1" />
                             </Button>
                           </Link>
-                        ) : (
-                          <Button variant="primary" size="md" onClick={() => setQuoteModalOpen(true)}>
-                            Request Custom Quote
-                            <ArrowRight className="w-4 h-4 ml-1" />
-                          </Button>
-                        )}
+                          {svc.categoryId === 'birthday-celebration' ? (
+                            <Link to="/packages">
+                              <Button variant="outline" size="md">
+                                Compare Packages
+                              </Button>
+                            </Link>
+                          ) : (
+                            <Button variant="primary" size="md" onClick={() => setQuoteModalOpen(true)}>
+                              Request Quote
+                            </Button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>

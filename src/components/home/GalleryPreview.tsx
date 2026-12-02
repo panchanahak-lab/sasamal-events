@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X, ArrowRight, Eye, Info } from 'lucide-react';
+import { ArrowRight, Eye, Info, IndianRupee } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { useGalleryImages } from '@/hooks/useSupabase';
 import type { GalleryImage } from '@/types';
+import { PamphletDetailModal } from '@/components/booking/PamphletDetailModal';
+import { findPamphletByImageUrl, type DecorationPamphlet } from '@/data/decorCatalog';
 
 const categories = [
   { id: 'all', label: 'All Events' },
@@ -15,17 +17,40 @@ const categories = [
   { id: 'birthday', label: 'Birthday' },
   { id: 'success', label: 'Success Party' },
   { id: 'gender-reveal', label: 'Gender Reveal' },
-  { id: 'engagement', label: 'Engagement' },
-  { id: 'reception', label: 'Reception' },
+  { id: 'engagement', label: 'Ring Ceremony' },
   { id: 'family', label: 'Family Functions' },
   { id: 'private', label: 'Private Functions' },
 ];
 
 export function GalleryPreview() {
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [activeImage, setActiveImage] = useState<GalleryImage | null>(null);
+  const [activePamphlet, setActivePamphlet] = useState<DecorationPamphlet | null>(null);
 
   const { images } = useGalleryImages(selectedCategory);
+  // Show ALL images when a specific single category is opened; preview 8 when showing 'all'
+  const displayedImages = selectedCategory === 'all' ? images.slice(0, 8) : images;
+
+  const handleOpenPamphlet = (img: GalleryImage) => {
+    const matched = findPamphletByImageUrl(img.image_url);
+    if (matched) {
+      setActivePamphlet(matched);
+      return;
+    }
+    setActivePamphlet({
+      id: img.id,
+      categoryId: 'birthday-celebration',
+      categoryTitle: img.category,
+      title: img.title,
+      image: img.image_url,
+      basePrice: 6500,
+      priceNote: 'Customisable decoration setup',
+      shortSummary: img.description || img.title,
+      fullDescription: img.description || img.title,
+      includedItems: [img.description || `${img.title} full setup & installation`],
+      addonCategoryFocus: 'all',
+      recommendedAddonIds: ['addon-1', 'addon-8', 'addon-19', 'addon-22'],
+    });
+  };
 
   return (
     <section className="py-20 sm:py-28 bg-white" id="gallery">
@@ -58,34 +83,44 @@ export function GalleryPreview() {
 
         {/* Grid Layout */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {images.slice(0, 8).map((img) => (
-            <div
-              key={img.id}
-              onClick={() => setActiveImage(img)}
-              className="group relative rounded-2xl overflow-hidden aspect-square cursor-pointer bg-[#FAF8F3] border border-warm-gray-light/20 shadow-sm hover:shadow-lg transition-all duration-300"
-            >
-              <img
-                src={img.image_url}
-                alt={img.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
+          {displayedImages.map((img) => {
+            const pamphlet = findPamphletByImageUrl(img.image_url);
+            return (
+              <div
+                key={img.id}
+                onClick={() => handleOpenPamphlet(img)}
+                className="group relative rounded-2xl overflow-hidden aspect-square cursor-pointer bg-[#FAF8F3] border border-warm-gray-light/20 shadow-sm hover:shadow-lg transition-all duration-300"
+              >
+                <img
+                  src={img.image_url}
+                  alt={img.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
 
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-[#292725]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-[#C5A46D] mb-1">
-                  {img.category}
-                </span>
-                <h4 className="font-heading text-sm sm:text-base font-semibold leading-snug">
-                  {img.title}
-                </h4>
-                <div className="flex items-center gap-1 text-xs text-white/80 mt-2">
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Click to view</span>
+                {pamphlet && (
+                  <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#6B1D2F]/90 text-white text-[11px] font-bold shadow flex items-center gap-0.5 z-[2]">
+                    <IndianRupee className="w-2.5 h-2.5 text-[#F6BD38]" />
+                    {pamphlet.basePrice.toLocaleString('en-IN')}
+                  </span>
+                )}
+
+                {/* Hover overlay */}
+                <div className="absolute inset-0 bg-[#292725]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#C5A46D] mb-1">
+                    {pamphlet?.categoryTitle || img.category}
+                  </span>
+                  <h4 className="font-heading text-sm sm:text-base font-semibold leading-snug">
+                    {img.title}
+                  </h4>
+                  <div className="flex items-center gap-1 text-xs text-white/90 mt-2">
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>View Description, Cost &amp; Customise</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Note on demonstration imagery */}
@@ -107,43 +142,11 @@ export function GalleryPreview() {
         </div>
       </Container>
 
-      {/* Lightbox Modal */}
-      {activeImage && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fade-in"
-          onClick={() => setActiveImage(null)}
-        >
-          <div
-            className="relative max-w-4xl max-h-[90vh] bg-white rounded-2xl overflow-hidden shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setActiveImage(null)}
-              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <img
-              src={activeImage.image_url}
-              alt={activeImage.title}
-              className="w-full max-h-[70vh] object-contain bg-black"
-            />
-
-            <div className="p-6 bg-white">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#C5A46D] block mb-1">
-                {activeImage.category}
-              </span>
-              <h3 className="font-heading text-xl font-bold text-[#292725] mb-1">
-                {activeImage.title}
-              </h3>
-              {activeImage.description && (
-                <p className="text-sm text-[#77716B]">{activeImage.description}</p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Single Pamphlet Detail & Customise Modal */}
+      <PamphletDetailModal
+        pamphlet={activePamphlet}
+        onClose={() => setActivePamphlet(null)}
+      />
     </section>
   );
 }
